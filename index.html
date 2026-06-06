@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EverQR | Generador de códigos QR eternos</title>
+    <!-- Usamos una fuente limpia y moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F9FAFB; display: flex; justify-content: center; padding: 40px 20px; color: #374151; }
+        .card { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); width: 100%; max-width: 400px; text-align: center; }
+        h1 { font-size: 24px; margin-bottom: 20px; color: #111827; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #D1D5DB; border-radius: 8px; box-sizing: border-box; }
+        #qr { margin: 20px auto; display: block; }
+        .btn { background-color: #2563EB; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: 600; margin-top: 10px; }
+        .btn:hover { background-color: #1D4ED8; }
+        p { font-size: 12px; color: #6B7280; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>EverQR</h1>
+    <input type="text" id="inputTexto" placeholder="Pega tu enlace aquí...">
+    <canvas id="qr"></canvas>
+    <button class="btn" onclick="descargarQR()">Descargar Código</button>
+    <p>Privacidad: Generación 100% local. Sin registros, sin caducidad.</p>
+</div>
+
+<!-- Librería necesaria -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script>
+    const qr = new QRious({
+        element: document.getElementById('qr'),
+        size: 250,
+        value: 'https://everqr.com' // Valor inicial
+    });
+
+    document.getElementById('inputTexto').addEventListener('input', (e) => {
+        qr.value = e.target.value;
+    });
+
+    function descargarQR() {
+        const link = document.createElement('a');
+        link.download = 'mi-codigo-everqr.png';
+        link.href = document.getElementById('qr').toDataURL();
+        link.click();
+    }
+</script>
+
+</body>
+</html>
